@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оригами Журавлик - Купить</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-image-container {
+            position: relative;
+            background: #f8f8f8;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .thumbnails-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .thumb {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.2s;
+            background: #f0f0f0;
+        }
+
+        .thumb:hover {
+            border-color: #00a651;
+        }
+
+        .thumb.active {
+            border-color: #00a651;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-handmade {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .badge-stock {
+            background: #00a651;
+            color: white;
+        }
+
+        .product-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .rating-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stars {
+            color: #ffb700;
+            font-size: 20px;
+        }
+
+        .reviews {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .desc {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .price-tag {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .color-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .color-title {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .color-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .color-dot.active {
+            border-color: #00a651;
+        }
+
+        .color-dot.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 20px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .selected-color {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .qty-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .qty-title {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 22px;
+            color: #333;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            border-color: #00a651;
+            background: #f8f8f8;
+        }
+
+        .qty-value {
+            font-size: 20px;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 18px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-cart {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .btn-cart:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .btn-buy {
+            background: white;
+            color: #1a1a1a;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-buy:hover {
+            background: #f8f8f8;
+            border-color: #ccc;
+        }
+
+        .specs {
+            border-top: 2px solid #f0f0f0;
+            padding-top: 25px;
+            margin-top: 10px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .spec-label {
+            color: #888;
+        }
+
+        .spec-value {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1a1a1a;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .product-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            .product-title {
+                font-size: 28px;
+            }
+
+            .price-tag {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="product-wrapper">
+            <div class="gallery">
+                <div class="main-image-container">
+                    <img id="mainImg" src="IMG/Основная_карточка.jpg" alt="Оригами журавлик">
+                    <button class="favorite-btn" onclick="toggleFavorite()">♡</button>
+                </div>
+                <div class="thumbnails-grid">
+                    <div class="thumb active" onclick="switchImage(0)">
+                        <img src="IMG/Основная_карточка.jpg" alt="Основное фото">
+                    </div>
+                    <div class="thumb" onclick="switchImage(1)">
+                        <img src="IMG/Карточка_с_характеристиками.jpg" alt="Фото 1">
+                    </div>
+                    <div class="thumb" onclick="switchImage(2)">
+                        <img src="IMG/Карточка_1.jpg" alt="Фото 2">
+                    </div>
+                    <div class="thumb" onclick="switchImage(3)">
+                        <img src="IMG/Карточка_2.jpeg" alt="Фото 3">
+                    </div>
+                    <div class="thumb" onclick="switchImage(4)">
+                        <img src="IMG/Карточка_3.jpg" alt="Фото 4">
+                    </div>
+                    <div class="thumb" onclick="switchImage(5)">
+                        <img src="IMG/Карточка_4.jpg" alt="Фото 5">
+                    </div>
+                    <div class="thumb" onclick="switchImage(6)">
+                        <img src="IMG/Карточка_5.jpg" alt="Фото 6">
+                    </div>
+                    <div class="thumb" onclick="switchImage(7)">
+                        <img src="IMG/Карточка_6.jpg" alt="Фото 7">
+                    </div>
+                    <div class="thumb" onclick="switchImage(8)">
+                        <img src="IMG/Карточка_7.jpg" alt="Фото 8">
+                    </div>
+                    <div class="thumb" onclick="switchImage(9)">
+                        <img src="IMG/Карточка_8.jpg" alt="Фото 9">
+                    </div>
+                    <div class="thumb" onclick="switchImage(10)">
+                        <img src="IMG/Карточка_9.jpg" alt="Фото 10">
+                    </div>
+                    <div class="thumb" onclick="switchImage(11)">
+                        <img src="IMG/Карточка_10.jpg" alt="Фото 11">
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="badges">
+                    <span class="badge badge-handmade">Ручная работа</span>
+                    <span class="badge badge-stock">В наличии</span>
+                </div>
+
+                <h1 class="product-title">Оригами Журавлик</h1>
+
+                <div class="rating-block">
+                    <span class="stars">★★★★★</span>
+                    <span class="reviews">(127 отзывов)</span>
+                </div>
+
+                <p class="desc">
+                    Изысканный журавлик из дизайнерской бумаги, выполненный в технике оригами.
+                    Каждая фигурка создается вручную с особой тщательностью и любовью.
+                    Идеальный подарок или элемент декора для вашего дома. По японской традиции
+                    журавлик символизирует удачу, долголетие и исполнение желаний.
+                </p>
+
+                <div class="price-tag">450 ₽</div>
+
+                <div class="color-block">
+                    <span class="color-title">Цвет:</span>
+                    <div class="color-options">
+                        <div class="color-dot active" style="background: #FFFFFF; border: 1px solid #ddd;" onclick="selectColor(this, 'Белый')"></div>
+                        <div class="color-dot" style="background: #FFB6C1;" onclick="selectColor(this, 'Розовый')"></div>
+                        <div class="color-dot" style="background: #87CEEB;" onclick="selectColor(this, 'Голубой')"></div>
+                        <div class="color-dot" style="background: #98D8C8;" onclick="selectColor(this, 'Мятный')"></div>
+                        <div class="color-dot" style="background: #E6E6FA;" onclick="selectColor(this, 'Лавандовый')"></div>
+                        <div class="color-dot" style="background: #FFDAB9;" onclick="selectColor(this, 'Персиковый')"></div>
+                    </div>
+                    <span class="selected-color" id="colorName">Белый</span>
+                </div>
+
+                <div class="qty-block">
+                    <span class="qty-title">Количество:</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="decrease()">−</button>
+                        <span class="qty-value" id="qty">1</span>
+                        <button class="qty-btn" onclick="increase()">+</button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-cart" onclick="addToCart()">
+                        <span>🛒</span>
+                        <span>Добавить в корзину</span>
+                    </button>
+                    <button class="btn btn-buy" onclick="buyNow()">Купить сейчас</button>
+                </div>
+
+                <div class="specs">
+                    <div class="spec-row">
+                        <span class="spec-label">Материал:</span>
+                        <span class="spec-value">Дизайнерская бумага</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Размер:</span>
+                        <span class="spec-value">15 × 15 см</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Доставка:</span>
+                        <span class="spec-value">2-5 дней</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notify"></div>
+
+    <script>
+        const allImages = [
+            'IMG/Основная_карточка.jpg',
+            'IMG/Карточка_с_характеристиками.jpg',
+            'IMG/Карточка_1.jpg',
+            'IMG/Карточка_2.jpeg',
+            'IMG/Карточка_3.jpg',
+            'IMG/Карточка_4.jpg',
+            'IMG/Карточка_5.jpg',
+            'IMG/Карточка_6.jpg',
+            'IMG/Карточка_7.jpg',
+            'IMG/Карточка_8.jpg',
+            'IMG/Карточка_9.jpg',
+            'IMG/Карточка_10.jpg'
+        ];
+
+        function switchImage(idx) {
+            document.getElementById('mainImg').src = allImages[idx];
+            document.querySelectorAll('.thumb').forEach((t, i) => {
+                t.classList.toggle('active', i === idx);
+            });
+        }
+
+        function selectColor(dot, color) {
+            document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+            dot.classList.add('active');
+            document.getElementById('colorName').textContent = color;
+        }
+
+        let quantity = 1;
+        function increase() {
+            quantity++;
+            document.getElementById('qty').textContent = quantity;
+        }
+
+        function decrease() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('qty').textContent = quantity;
+            }
+        }
+
+        function addToCart() {
+            showNotify('✓ Товар добавлен в корзину');
+        }
+
+        function buyNow() {
+            showNotify('✓ Переход к оформлению');
+        }
+
+        function toggleFavorite() {
+            const btn = document.querySelector('.favorite-btn');
+            btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+            showNotify('✓ Добавлено в избранное');
+        }
+
+        function showNotify(msg) {
+            const n = document.getElementById('notify');
+            n.textContent = msg;
+            n.classList.add('show');
+            setTimeout(() => n.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>
